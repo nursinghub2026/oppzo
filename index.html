@@ -61,7 +61,7 @@ body{
     radial-gradient(620px 380px at -8% 4%,rgba(201,169,106,.14),transparent 60%),
     linear-gradient(180deg,#FAFBFC 0%,#F3F5F9 46%,#EEF1F6 100%);
   background-attachment:fixed;
-  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));
   overflow-x:hidden;
 }
 button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -78,9 +78,7 @@ svg{display:block}
   position:sticky;top:0;z-index:40;
   padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
   display:flex;align-items:center;gap:9px;
-  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.72));
-  -webkit-backdrop-filter:blur(18px) saturate(170%);
-  backdrop-filter:blur(18px) saturate(170%);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFE 100%);
 }
 .topbar::after{
   content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
@@ -460,17 +458,19 @@ svg{display:block}
 .pref .pInput:focus{border-color:rgba(11,127,104,.5);box-shadow:0 0 0 3px rgba(22,169,138,.12)}
 
 /* ================= tabbar ================= */
+.tab-scrim{
+  position:fixed;z-index:44;inset-inline:0;bottom:0;height:108px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(243,246,250,0) 0%,rgba(243,246,250,.72) 40%,rgba(241,244,249,.96) 100%);
+}
 .tabbar{
   position:fixed;z-index:45;
-  inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));
-  max-width:500px;margin:0 auto;
+  inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  max-width:496px;margin:0 auto;
   display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
-  padding:7px 7px;
+  padding:7px 7px 10px;
   border-radius:24px;
-  background:rgba(255,255,255,.86);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
-  box-shadow:0 2px 8px rgba(6,23,37,.08),0 18px 40px -16px rgba(6,23,37,.42),inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(201,169,106,.16);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBFCFE 100%);
+  box-shadow:0 2px 6px rgba(6,23,37,.1),0 16px 34px -14px rgba(6,23,37,.45),inset 0 0 0 1px rgba(10,37,64,.06),inset 0 0 0 1.5px rgba(201,169,106,.18);
 }
 .tab{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -479,7 +479,7 @@ svg{display:block}
 }
 .tab:active{transform:scale(.95)}
 .tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tab span{font-size:9.6px;font-weight:600;letter-spacing:.1px}
+.tab span{font-size:9.6px;font-weight:600;letter-spacing:.1px;white-space:nowrap}
 .tab.on{color:var(--teal-700);background:linear-gradient(180deg,rgba(232,245,241,.95),rgba(232,245,241,.6))}
 .tab.on svg{stroke-width:2}
 .tab.on::after{
@@ -769,6 +769,7 @@ svg{display:block}
 </div>
 
 <!-- ============ TAB BAR ============ -->
+<div class="tab-scrim"></div>
 <nav class="tabbar" id="tabbar">
   <button class="tab on" data-tab="home">
     <svg viewBox="0 0 24 24"><path d="M3.5 10.6L12 3.6l8.5 7"/><path d="M5.8 9.6V20.4h12.4V9.6"/></svg>
